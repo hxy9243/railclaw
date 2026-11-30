@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import { ensureContainerLayout } from '../lib/container-layout.js';
 import { initConfig, repairConfigForContainer, repairStateForContainer } from '../lib/config.js';
 import { bootstrapDistribution } from '../lib/distribution.js';
+import { configureDiscord } from '../lib/discord.js';
 
 const nodeUid = 1000;
 const nodeGid = 1000;
@@ -35,6 +36,8 @@ process.exitCode = await runContainer({
 
     await repairConfigForContainer({ dataDir: '/data' });
     await repairStateForContainer({ dataDir: '/data' });
+    const discord = await configureDiscord({ dataDir: '/data' });
+    console.log(`railclaw discord: ${discord.configured ? 'voice enabled' : discord.reason}`);
   },
   doctor: {
     command: 'openclaw',

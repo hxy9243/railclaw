@@ -36,11 +36,13 @@ test('Dockerfile installs a pinned OpenClaw package on Ubuntu', async () => {
   const compose = await fs.readFile(new URL('../docker-compose.yml', import.meta.url), 'utf8');
   const dockerVersion = dockerfile.match(/^ARG OPENCLAW_VERSION=(.+)$/m)?.[1];
   const composeVersion = compose.match(/OPENCLAW_VERSION: \$\{OPENCLAW_VERSION:-([^}]+)\}/)?.[1];
+  const discord = JSON.parse(await fs.readFile(new URL('../config/discord.json', import.meta.url), 'utf8'));
 
   assert.match(dockerfile, /FROM ubuntu:\$\{UBUNTU_VERSION\}/);
   assert.match(dockerfile, /ARG OPENCLAW_VERSION=\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?/);
   assert.doesNotMatch(dockerfile, /ARG OPENCLAW_VERSION=latest/);
   assert.equal(composeVersion, dockerVersion, 'Docker and Compose OpenClaw pins should match');
+  assert.equal(discord.version, dockerVersion, 'Discord and its required host must update together');
   assert.match(dockerfile, /npm install -g "openclaw@\$\{OPENCLAW_VERSION\}"/);
   assert.doesNotMatch(dockerfile, /alpine\/openclaw/);
 });

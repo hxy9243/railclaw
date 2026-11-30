@@ -1,0 +1,9 @@
+{
+  "package": "@openclaw/discord",
+  "version": "2026.11.12",
+  "realtime": {
+    "provider": "openai",
+    "model": "gpt-realtime-2.1",
+    "speakerVoice": "cedar"
+  }
+}

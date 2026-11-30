@@ -4,6 +4,7 @@ import { execa } from 'execa';
 
 const dockerfilePath = 'Dockerfile';
 const composePath = 'docker-compose.yml';
+const discordPath = 'config/discord.json';
 const write = process.argv.includes('--write');
 const dockerfile = await fs.readFile(dockerfilePath, 'utf8');
 const match = dockerfile.match(/^ARG OPENCLAW_VERSION=([^\s]+)$/m);
@@ -28,6 +29,9 @@ if (requested === published) {
 } else if (!write) {
   console.log(`OpenClaw update available: ${requested} -> ${published}`);
 } else {
+  // Discord releases declare a matching minimum host version. Verify the
+  // package exists before moving both pins in the same reviewed update.
+  await execa('npm', ['view', `@openclaw/discord@${published}`, 'version']);
   const compose = await fs.readFile(composePath, 'utf8');
   const composeVersion = compose.match(/OPENCLAW_VERSION: \$\{OPENCLAW_VERSION:-([^}]+)\}/)?.[1];
   if (!composeVersion) {
@@ -48,5 +52,8 @@ if (requested === published) {
       `OPENCLAW_VERSION: \${OPENCLAW_VERSION:-${published}}`,
     ),
   );
+  const discord = JSON.parse(await fs.readFile(discordPath, 'utf8'));
+  discord.version = published;
+  await fs.writeFile(discordPath, `${JSON.stringify(discord, null, 2)}\n`);
   console.log(`updated OpenClaw pins to ${published}`);
 }
