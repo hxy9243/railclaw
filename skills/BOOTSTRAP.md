@@ -100,7 +100,12 @@ Do not ask the user to paste production secrets into the agent chat or terminal.
 
 - Required: `OPENCLAW_GATEWAY_TOKEN`.
 - Optional providers: `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, `ANTHROPIC_API_KEY`.
-- Optional channels: `TELEGRAM_BOT_TOKEN`, `DISCORD_TOKEN`, `SLACK_BOT_TOKEN`.
+- Optional channels: `TELEGRAM_BOT_TOKEN`, `DISCORD_BOT_TOKEN`, `SLACK_BOT_TOKEN`.
+
+For Discord text and realtime voice, follow `docs/DISCORD.md`. Set
+`OPENCLAW_DISCORD_ENABLED=1` and the Discord server, user, and voice-channel IDs.
+The startup setup installs the pinned official Discord plugin into persistent
+state and enables the channel after `DISCORD_BOT_TOKEN` is available.
 
 ## 6. Finish Setup And Verify
 

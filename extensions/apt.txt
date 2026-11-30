@@ -6,6 +6,7 @@ coreutils
 curl
 dumb-init
 findutils
+ffmpeg
 git
 git-lfs
 gnupg

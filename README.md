@@ -51,6 +51,11 @@ direct npm extension remains reviewable and reproducible.
 
 The default OpenClaw config templates live in `config/`. Bootstrap copies those templates into the Railway volume instead of storing mutable runtime state in the image.
 
+For Discord text and realtime voice, see [docs/DISCORD.md](docs/DISCORD.md).
+Set `OPENCLAW_DISCORD_ENABLED=1`, add `DISCORD_BOT_TOKEN` and the Discord IDs to
+Railway, and restart. The matching official plugin is installed on the volume;
+voice uses your existing OpenAI API key.
+
 ## 🔄 Updates
 
 Dependabot keeps the Ubuntu base, dependencies, and GitHub Actions current. Because Dependabot does not track npm versions in Dockerfile build arguments, OpenClaw is pinned explicitly and the weekly upgrade workflow updates the pin, verifies the image, and opens a pull request when npm publishes a new release.

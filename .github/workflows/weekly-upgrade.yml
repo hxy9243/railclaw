@@ -41,6 +41,7 @@ jobs:
           add-paths: |
             Dockerfile
             docker-compose.yml
+            config/discord.json
           branch: automated/openclaw-version
           delete-branch: true
           commit-message: "chore: update OpenClaw version"
