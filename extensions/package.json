@@ -4,10 +4,10 @@
   "version": "1.0.0",
   "description": "Locked user-facing tools included in the OpenClaw image",
   "dependencies": {
-    "@anthropic-ai/claude-code": "2.1.329",
-    "@google/gemini-cli": "0.70.0",
-    "@openai/codex": "0.170.0",
-    "defuddle": "0.19.9",
+    "@anthropic-ai/claude-code": "2.1.332",
+    "@google/gemini-cli": "0.71.1",
+    "@openai/codex": "0.172.0",
+    "defuddle": "0.19.13",
     "obsidian-headless": "0.0.14",
     "playwright": "1.65.1"
   }
