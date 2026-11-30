@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { configureDiscord } from '../src/lib/discord.js';
 
-const version = '2026.11.12';
+const { version } = JSON.parse(await fs.readFile(new URL('../config/discord.json', import.meta.url), 'utf8'));
 const env = {
   OPENCLAW_DISCORD_ENABLED: '1', DISCORD_BOT_TOKEN: 'test-only-token',
   DISCORD_GUILD_ID: '111111111111111111', DISCORD_USER_ID: '222222222222222222',
@@ -53,7 +53,7 @@ test('missing token installs the official plugin but leaves activation pending',
     return info;
   } });
   assert.equal(result.reason, 'awaiting DISCORD_BOT_TOKEN');
-  assert.deepEqual(calls[1], ['plugins', 'install', 'npm:@openclaw/discord@2026.11.12', '--pin', '--force']);
+  assert.deepEqual(calls[1], ['plugins', 'install', `npm:@openclaw/discord@${version}`, '--pin', '--force']);
   assert.deepEqual(JSON.parse(await fs.readFile(file, 'utf8')), original);
 }));
 
