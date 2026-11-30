@@ -36,13 +36,15 @@ process.exitCode = await runContainer({
 
     await repairConfigForContainer({ dataDir: '/data' });
     await repairStateForContainer({ dataDir: '/data' });
-    const discord = await configureDiscord({ dataDir: '/data' });
-    console.log(`railclaw discord: ${discord.configured ? 'voice enabled' : discord.reason}`);
   },
   doctor: {
     command: 'openclaw',
     args: ['doctor', '--fix'],
     options: { stdio: 'inherit', env: process.env },
+  },
+  afterDoctor: async () => {
+    const discord = await configureDiscord({ dataDir: '/data' });
+    console.log(`railclaw discord: ${discord.configured ? 'voice enabled' : discord.reason}`);
   },
   gateway: {
     command: 'openclaw',

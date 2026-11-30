@@ -5,7 +5,7 @@ import { spawn } from 'node:child_process';
 import { runContainer } from '../src/container/lifecycle.js';
 
 const tick = () => new Promise(setImmediate);
-function harness(prepare = async () => {}) {
+function harness(prepare = async () => {}, afterDoctor) {
   const runtime = new EventEmitter();
   const signals = [];
   runtime.kill = (...args) => signals.push(args);
@@ -18,7 +18,7 @@ function harness(prepare = async () => {}) {
     children.push({ child, command, args, options });
     return child;
   };
-  const work = runContainer({ prepare, doctor: { command: 'doctor', args: ['--fix'] }, gateway: { command: 'gateway', args: [] }, runtime, launch });
+  const work = runContainer({ prepare, afterDoctor, doctor: { command: 'doctor', args: ['--fix'] }, gateway: { command: 'gateway', args: [] }, runtime, launch });
   return { runtime, signals, children, work };
 }
 function cleaned(h) {
@@ -33,6 +33,24 @@ test('normal Doctor success starts gateway and propagates its exit code', async 
   assert.equal(h.children[1].options.detached, process.platform !== 'win32');
   h.children[1].child.emit('close', 7, null);
   assert.equal(await h.work, 7); cleaned(h);
+});
+test('post-migration setup waits for Doctor and completes before gateway startup', async () => {
+  let finish; let started = false;
+  const h = harness(undefined, () => { started = true; return new Promise(r => { finish = r; }); });
+  await tick(); assert.equal(started, false);
+  h.children[0].child.emit('close', 0, null); await tick();
+  assert.equal(started, true); assert.equal(h.children.length, 1);
+  finish(); await tick();
+  assert.equal(h.children[1].command, 'gateway');
+  h.children[1].child.emit('close', 0, null);
+  assert.equal(await h.work, 0); cleaned(h);
+});
+test('shutdown during post-migration setup prevents gateway launch', async () => {
+  let finish;
+  const h = harness(undefined, () => new Promise(r => { finish = r; }));
+  await tick(); h.children[0].child.emit('close', 0, null); await tick();
+  h.runtime.emit('SIGTERM'); finish();
+  assert.equal(await h.work, 143); assert.equal(h.children.length, 1); cleaned(h);
 });
 for (const signal of ['SIGTERM', 'SIGINT']) {
   test(`${signal} during bootstrap prevents all command launches`, async () => {

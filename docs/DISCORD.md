@@ -2,7 +2,7 @@
 
 Railclaw uses the official `@openclaw/discord` plugin. Its reviewed version and
 voice defaults are pinned in `config/discord.json`. The container installs or
-updates that exact package through OpenClaw's official npm installer on startup
+updates that exact package through OpenClaw's official npm installer after startup migrations
 when Discord setup is requested. Package files and installer metadata live on
 the persistent `/data` volume; subsequent starts reuse the matching version.
 
@@ -41,7 +41,10 @@ variable if you want to manage the Discord config entirely through OpenClaw.
 ## Discord application
 
 1. Create a bot in <https://discord.com/developers/applications>.
-2. Enable Message Content Intent and Server Members Intent.
+2. Privileged intents are unnecessary for the default voice/DM setup. For full
+   guild message content, enable Message Content Intent in Discord and set
+   `channels.discord.intents.messageContent=true`. Server Members Intent is
+   needed for role-based access rules.
 3. Invite it using the `bot` and `applications.commands` scopes.
 4. Give it View Channel, Send Messages, and Read Message History in the channels
    it should use. Give it Connect and Speak in the configured voice channel.

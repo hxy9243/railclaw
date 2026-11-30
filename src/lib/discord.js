@@ -71,6 +71,9 @@ export async function configureDiscord({ dataDir = '/data', env = process.env, r
   }
   discord.groupPolicy ??= 'allowlist';
   discord.dmPolicy ??= 'pairing';
+  // Voice, DMs, and explicitly mentioned guild messages work without Discord's
+  // privileged Message Content Intent. Preserve an existing explicit opt-in.
+  discord.intents = { messageContent: false, ...current.intents };
   discord.joinIntro ??= false;
   if (guildId && userId) {
     const guild = discord.guilds?.[guildId] ?? {};

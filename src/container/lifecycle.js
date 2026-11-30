@@ -3,7 +3,7 @@ import { constants } from 'node:os';
 
 // Keep the container alive until the active command has closed, giving OpenClaw
 // time to flush state and remove its own locks. Never remove locks ourselves.
-export async function runContainer({ prepare, doctor, gateway, runtime = process, launch = spawn }) {
+export async function runContainer({ prepare, doctor, afterDoctor = async () => {}, gateway, runtime = process, launch = spawn }) {
   let activeChild;
   let shutdownSignal;
   const grouped = process.platform !== 'win32';
@@ -51,6 +51,8 @@ export async function runContainer({ prepare, doctor, gateway, runtime = process
     if (result.signal || result.code !== 0) {
       throw new Error(`${doctor.command} ${doctor.args.join(' ')} exited ${result.signal ? `from signal ${result.signal}` : `with code ${result.code}`}`);
     }
+    await afterDoctor();
+    if (shutdownSignal) return signalCode(shutdownSignal);
     const gatewayResult = await run(gateway);
     if (shutdownSignal) return signalCode(shutdownSignal);
     return gatewayResult.signal ? signalCode(gatewayResult.signal) : (gatewayResult.code ?? 1);

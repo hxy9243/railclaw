@@ -38,6 +38,7 @@ test('Discord setup preserves agents and other channels, stores a SecretRef, and
   assert.equal(c.channels.discord.voice.autoJoin[0].whenOccupied, true);
   assert.equal(c.channels.discord.voice.daveEncryption, true);
   assert.equal(c.channels.discord.joinIntro, false);
+  assert.equal(c.channels.discord.intents.messageContent, false);
   assert.deepEqual(JSON.parse(await fs.readFile(`${file}.railclaw-pre-discord`, 'utf8')), original);
   assert.equal((await fs.stat(file)).mode & 0o777, 0o600);
   await configureDiscord({ dataDir, env, run });
