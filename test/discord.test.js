@@ -37,6 +37,7 @@ test('Discord setup preserves agents and other channels, stores a SecretRef, and
   assert.deepEqual(Object.keys(c.channels.discord.guilds[env.DISCORD_GUILD_ID].channels), [env.DISCORD_VOICE_CHANNEL_ID]);
   assert.equal(c.channels.discord.voice.autoJoin[0].whenOccupied, true);
   assert.equal(c.channels.discord.voice.daveEncryption, true);
+  assert.equal(c.channels.discord.voice.mode, 'agent-proxy');
   assert.equal(c.channels.discord.joinIntro, false);
   assert.equal(c.channels.discord.intents.messageContent, false);
   assert.deepEqual(JSON.parse(await fs.readFile(`${file}.railclaw-pre-discord`, 'utf8')), original);
@@ -44,6 +45,22 @@ test('Discord setup preserves agents and other channels, stores a SecretRef, and
   await configureDiscord({ dataDir, env, run });
   assert.equal(calls.length, 2, 'matching official version is reused on each start');
   assert.deepEqual(JSON.parse(await fs.readFile(`${file}.railclaw-pre-discord`, 'utf8')), original, 'idempotent starts preserve the backup');
+}));
+
+test('repeated starts preserve a customized voice mode, consultation policy, and reply instructions', () => fixture(async ({ dataDir, file, original }) => {
+  const voice = {
+    mode: 'bidi',
+    realtime: { consultPolicy: 'auto', instructions: 'Keep spoken replies to one or two short sentences.' },
+  };
+  original.channels.discord = { voice };
+  await fs.writeFile(file, JSON.stringify(original));
+  for (let start = 0; start < 2; start++) {
+    await configureDiscord({ dataDir, env, run: async () => info });
+    const configured = JSON.parse(await fs.readFile(file, 'utf8')).channels.discord.voice;
+    assert.equal(configured.mode, voice.mode);
+    assert.equal(configured.realtime.consultPolicy, voice.realtime.consultPolicy);
+    assert.equal(configured.realtime.instructions, voice.realtime.instructions);
+  }
 }));
 
 test('missing token installs the official plugin but leaves activation pending', () => fixture(async ({ dataDir, file, original }) => {
