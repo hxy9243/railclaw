@@ -52,10 +52,18 @@ variable if you want to manage the Discord config entirely through OpenClaw.
    IDs into the Railway variables above.
 
 Server text messages retain OpenClaw's existing mention policy. New config uses
-the server allowlist and DM pairing. Voice uses `agent-proxy` with OpenAI
+the server allowlist and DM pairing. New voice configuration uses `agent-proxy` with OpenAI
 `gpt-realtime-2.1` and the `cedar` voice unless existing realtime settings override
 those defaults. DAVE encryption stays enabled. The voice frontend delegates work
 to the routed OpenClaw agent; its normal model configuration is preserved.
+
+Startup preserves an explicitly configured voice mode, consultation policy, and
+realtime instructions. For more direct voice replies, set
+`channels.discord.voice.mode` to `bidi` and
+`channels.discord.voice.realtime.consultPolicy` to `auto`. The realtime model
+can then answer directly and consult the routed agent when needed. Set
+`channels.discord.voice.realtime.instructions` to request one or two short
+sentences per spoken reply.
 
 ## Verify
 

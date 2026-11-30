@@ -61,7 +61,7 @@ export async function configureDiscord({ dataDir = '/data', env = process.env, r
     voice: {
       ...current.voice,
       enabled: true,
-      mode: 'agent-proxy',
+      mode: current.voice?.mode ?? 'agent-proxy',
       daveEncryption: true,
       realtime: { ...defaults.realtime, ...current.voice?.realtime },
     },
