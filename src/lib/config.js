@@ -13,20 +13,10 @@ export async function initConfig({ dataDir = '/data', domain, force = false } = 
     throw new Error(`${configPath} already exists; pass --force to replace it`);
   }
 
-  const allowedOrigins = domain ? [domain] : ['https://YOUR-RAILWAY-DOMAIN.up.railway.app'];
-  const config = {
-    gateway: {
-      mode: 'local',
-      bind: 'lan',
-      controlUi: { allowedOrigins },
-    },
-    agents: {
-      defaults: {
-        workspace: workspaceDir,
-        sandbox: { mode: 'off' },
-      },
-    },
-  };
+  const template = new URL('../../config/openclaw.bootstrap.json', import.meta.url);
+  const config = JSON.parse(await fs.readFile(template, 'utf8'));
+  config.gateway.controlUi.allowedOrigins = [domain || 'https://YOUR-RAILWAY-DOMAIN.up.railway.app'];
+  config.agents.defaults.workspace = workspaceDir;
 
   await fs.writeFile(configPath, `${JSON.stringify(config, null, 2)}\n`, { mode: 0o600 });
   return configPath;

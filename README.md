@@ -51,6 +51,11 @@ direct npm extension remains reviewable and reproducible.
 
 The default OpenClaw config templates live in `config/`. Bootstrap copies those templates into the Railway volume instead of storing mutable runtime state in the image.
 
+New installations default to `openai/gpt-6.2-sol` with the Codex runtime.
+Sign in on the gateway with `openclaw models auth login --provider openai --method device-code`.
+Automations that inherit the agent model use the same default. Existing session
+and job overrides take precedence.
+
 For Discord text and realtime voice, see [docs/DISCORD.md](docs/DISCORD.md).
 Set `OPENCLAW_DISCORD_ENABLED=1`, add `DISCORD_BOT_TOKEN` and the Discord IDs to
 Railway, and restart. The matching official plugin is installed on the volume;

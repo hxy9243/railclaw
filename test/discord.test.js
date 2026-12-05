@@ -38,6 +38,7 @@ test('Discord setup preserves agents and other channels, stores a SecretRef, and
   assert.equal(c.channels.discord.voice.autoJoin[0].whenOccupied, true);
   assert.equal(c.channels.discord.voice.daveEncryption, true);
   assert.equal(c.channels.discord.voice.mode, 'agent-proxy');
+  assert.equal(c.channels.discord.voice.realtime.toolPolicy, 'owner');
   assert.equal(c.channels.discord.joinIntro, false);
   assert.equal(c.channels.discord.intents.messageContent, false);
   assert.deepEqual(JSON.parse(await fs.readFile(`${file}.railclaw-pre-discord`, 'utf8')), original);
@@ -59,6 +60,7 @@ test('repeated starts preserve a customized voice mode, consultation policy, and
     const configured = JSON.parse(await fs.readFile(file, 'utf8')).channels.discord.voice;
     assert.equal(configured.mode, voice.mode);
     assert.equal(configured.realtime.consultPolicy, voice.realtime.consultPolicy);
+    assert.equal(configured.realtime.toolPolicy, undefined);
     assert.equal(configured.realtime.instructions, voice.realtime.instructions);
   }
 }));

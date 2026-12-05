@@ -11,6 +11,10 @@
   },
   "agents": {
     "defaults": {
+      "model": { "primary": "openai/gpt-6.2-sol" },
+      "models": {
+        "openai/gpt-6.2-sol": { "agentRuntime": { "id": "codex" } }
+      },
       "workspace": "/data/workspace",
       "sandbox": {
         "mode": "off"
