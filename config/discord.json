@@ -1,9 +1,11 @@
 {
   "package": "@openclaw/discord",
-  "version": "2026.11.12",
+  "version": "2026.12.2",
+  "voiceMode": "agent-proxy",
   "realtime": {
     "provider": "openai",
     "model": "gpt-realtime-2.1",
-    "speakerVoice": "cedar"
+    "speakerVoice": "cedar",
+    "toolPolicy": "owner"
   }
 }

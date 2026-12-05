@@ -54,6 +54,9 @@ export async function configureDiscord({ dataDir = '/data', env = process.env, r
   if (!env.DISCORD_BOT_TOKEN && !current.token) {
     return { configured: false, reason: 'awaiting DISCORD_BOT_TOKEN', version: defaults.version };
   }
+  const mode = current.voice?.mode ?? defaults.voiceMode;
+  const { toolPolicy, ...realtime } = defaults.realtime;
+  if (mode === defaults.voiceMode) realtime.toolPolicy = toolPolicy;
   const discord = {
     ...current,
     enabled: true,
@@ -61,9 +64,9 @@ export async function configureDiscord({ dataDir = '/data', env = process.env, r
     voice: {
       ...current.voice,
       enabled: true,
-      mode: current.voice?.mode ?? 'agent-proxy',
+      mode,
       daveEncryption: true,
-      realtime: { ...defaults.realtime, ...current.voice?.realtime },
+      realtime: { ...realtime, ...current.voice?.realtime },
     },
   };
   if (env.DISCORD_BOT_TOKEN) {

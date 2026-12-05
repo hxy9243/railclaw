@@ -12,6 +12,8 @@ test('config init writes a /data-oriented OpenClaw config', async () => {
     const config = JSON.parse(await fs.readFile(file, 'utf8'));
     assert.equal(config.gateway.bind, 'lan');
     assert.equal(config.agents.defaults.workspace, path.join(tmp, 'workspace'));
+    assert.equal(config.agents.defaults.model.primary, 'openai/gpt-6.2-sol');
+    assert.deepEqual(config.agents.defaults.models['openai/gpt-6.2-sol'].agentRuntime, { id: 'codex' });
     assert.deepEqual(config.gateway.controlUi.allowedOrigins, ['https://example.up.railway.app']);
   } finally {
     await fs.rm(tmp, { recursive: true, force: true });
