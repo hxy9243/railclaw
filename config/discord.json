@@ -1,6 +1,6 @@
 {
   "package": "@openclaw/discord",
-  "version": "2026.12.2",
+  "version": "2026.12.4",
   "voiceMode": "agent-proxy",
   "realtime": {
     "provider": "openai",
